@@ -20,6 +20,8 @@ def validate(text: str) -> None:
         raise ValueError(f"gate fail: {len(text)} chars")
     if text != text.strip() or "\n" in text or "  " in text:
         raise ValueError("entry must be one clean line, no padding")
+    if "other side" not in text:
+        raise ValueError("reply must force stating the other side")
 
 
 def main() -> int:
